@@ -1,7 +1,6 @@
 import { Avatar } from "./Avatar"
 import { Trash } from 'lucide-react';
 import { Pencil } from 'lucide-react';
-import { Form } from "../Form/form";
 import { useState } from "react"
 
 

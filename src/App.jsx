@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { use, useState } from 'react'
 import { Caja } from './componentes/Card/Caja'
 import { Select } from './componentes/Selelctor/Select'
+import { AnadirBtn } from './componentes/Form/Form'
+import { Header } from './componentes/Header'
 import './App.css'
 
 const clases = [
@@ -36,6 +38,9 @@ const clases = [
 
 function App() {
   const [grupo, setGrupo] = useState("DAW1")
+  const [listaClases, setListaClases] = useState(clases)
+  const [enlace, setEnlace] = useState()
+
 
   function controlGrupo(e){
     setGrupo(e.target.value)
@@ -44,8 +49,22 @@ function App() {
   const clase = clases.find((p) => p.siglas === grupo)
 
 
+  console.log(listaClases)
+
+  function anadirUsuario({nombre, apellido, foto}){
+    const clase = listaClases.find(p => p.siglas === grupo)
+    clase.alumnos.push({nombre, apellido, foto})
+  }
+
+
+
   return (
     <div>
+
+      <Header fnEnlace={setEnlace}/>
+
+
+      <AnadirBtn fnAnadir={anadirUsuario}/>
       {clases.map((p) => (
         <Caja key={p.id} grupo={p.siglas} alumnos={p.alumnos}/>
       ))}
@@ -60,5 +79,6 @@ function App() {
     </div>
   )
 }
+
 
 export default App
